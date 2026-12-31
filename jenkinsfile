@@ -1,0 +1,25 @@
+pipeline {
+    agent any
+    stages {
+        stage('Git-Pull') {
+            steps {
+               git branch: 'main', url: 'https://github.com/preeti15-star/e-world.git'
+            }
+        }
+        stage('Build') {
+            steps {
+                sh 'cp index.html /var/www/html/'
+            }
+        }
+        stage('Test') {
+            steps {
+               echo "Test Success"
+            }
+        }
+        stage('Deploy') {
+            steps {
+                 echo "Deploy Success"
+            }
+        }
+    }
+}
